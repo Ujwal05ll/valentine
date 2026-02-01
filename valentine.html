@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 🤍</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fff1eb, #fcdfe3);
+    font-family: 'Pacifico', cursive;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart-bg {
+    position: absolute;
+    color: rgba(255,182,193,0.6);
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 0; }
+    20% { opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Card */
+.container {
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+    background: rgba(255,255,255,0.65);
+    padding: 38px 26px;
+    border-radius: 28px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 25px 45px rgba(255,182,193,0.35);
+}
+
+h1 {
+    color: #d86a7a;
+    font-size: 32px;
+    margin-bottom: 28px;
+}
+
+/* Buttons area */
+.buttons {
+    position: relative;
+    height: 150px;
+}
+
+button {
+    padding: 15px 36px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.6s cubic-bezier(.22,1,.36,1),
+                box-shadow 0.6s ease;
+}
+
+/* YES button */
+#yesBtn {
+    background: linear-gradient(135deg, #ffd1dc, #ffb6c1);
+    color: #8b3a45;
+    box-shadow: 0 12px 28px rgba(255,182,193,0.6);
+}
+
+#yesBtn:active {
+    transform: scale(1.12);
+}
+
+/* NO button */
+#noBtn {
+    background: linear-gradient(135deg, #f6c1cc, #f3a6b4);
+    color: #7a2f3a;
+    position: fixed;
+    box-shadow: 0 12px 28px rgba(243,166,180,0.6);
+    transition: left 0.9s cubic-bezier(.22,1,.36,1),
+                top 0.9s cubic-bezier(.22,1,.36,1);
+}
+
+/* Photo */
+#photo {
+    display: none;
+    margin-top: 26px;
+}
+
+#photo img {
+    width: 100%;
+    border-radius: 26px;
+    box-shadow: 0 20px 40px rgba(216,106,122,0.35);
+}
+
+#photo h2 {
+    color: #c35a6b;
+    margin-bottom: 14px;
+}
+
+/* Heart burst */
+.burst {
+    position: absolute;
+    font-size: 24px;
+    animation: burst 1.4s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+@keyframes burst {
+    from { transform: scale(0.8); opacity: 1; }
+    to {
+        transform: translate(var(--x), var(--y)) scale(1.6);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background music -->
+<audio id="music" loop>
+    <source src="romantic.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Will you be my Valentine? 🤍</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">YES 🤍</button>
+        <button id="noBtn">NO</button>
+    </div>
+
+    <div id="photo">
+        <h2>Forever us 🤍</h2>
+        <img src="your-photo.jpeg" alt="Our Photo">
+    </div>
+</div>
+
+<script>
+// Floating hearts background
+for (let i = 0; i < 28; i++) {
+    const h = document.createElement("div");
+    h.className = "heart-bg";
+    h.innerHTML = "🤍";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = 14 + Math.random() * 26 + "px";
+    h.style.animationDuration = 5 + Math.random() * 6 + "s";
+    document.body.appendChild(h);
+}
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const photo = document.getElementById("photo");
+const music = document.getElementById("music");
+
+/* Initial alignment of buttons */
+window.onload = () => {
+    const yesRect = yesBtn.getBoundingClientRect();
+    const gap = 20;
+
+    noBtn.style.left = yesRect.right + gap + "px";
+    noBtn.style.top = yesRect.top + "px";
+};
+
+/* Smooth + bounded NO movement */
+function moveNoButton() {
+    const padding = 16;
+    const btnW = noBtn.offsetWidth;
+    const btnH = noBtn.offsetHeight;
+
+    const maxX = window.innerWidth - btnW - padding;
+    const maxY = window.innerHeight - btnH - padding;
+
+    const x = Math.random() * (maxX - padding) + padding;
+    const y = Math.random() * (maxY - padding) + padding;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+/* YES click action */
+yesBtn.addEventListener("click", () => {
+    music.play();
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    photo.style.display = "block";
+    explodeHearts();
+});
+
+/* Heart explosion */
+function explodeHearts() {
+    for (let i = 0; i < 26; i++) {
+        const heart = document.createElement("div");
+        heart.className = "burst";
+        heart.innerHTML = "🤍";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        heart.style.setProperty("--x", (Math.random() * 420 - 210) + "px");
+        heart.style.setProperty("--y", (Math.random() * 420 - 210) + "px");
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1400);
+    }
+}
+</script>
+
+</body>
+</html>
